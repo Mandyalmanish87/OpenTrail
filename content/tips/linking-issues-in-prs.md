@@ -23,7 +23,7 @@ Closes #12
 Fixes #15
 ```
 
-When the PR is merged into the repository's default branch, GitHub automatically closes the linked issues.
+**Important:** The PR must target the repository's default branch for closing keywords to link and close issues. When the PR is merged into that branch, GitHub automatically closes the linked issues. If the PR targets another branch, GitHub ignores these keywords.
 
 **Common mistakes to avoid:**
 
