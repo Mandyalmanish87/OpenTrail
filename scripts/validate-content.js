@@ -180,6 +180,13 @@ function validateSimpleCollection(rootDir, subdir, idField, requiredFields, erro
       }
       seen.add(key);
     }
+    if (subdir === "badges") {
+      if (data.criteria === null || typeof data.criteria !== "object" || Array.isArray(data.criteria)) {
+        errors.push(`${relPath}: criteria must be an object`);
+      } else if (typeof data.criteria.type !== "string" || data.criteria.type.trim().length === 0) {
+        errors.push(`${relPath}: criteria.type must be a non-empty string`);
+      }
+    }
     if (subdir === "glossary" && data.related !== undefined) {
       if (!Array.isArray(data.related)) {
         errors.push(`${relPath}: related must be an array of strings`);
